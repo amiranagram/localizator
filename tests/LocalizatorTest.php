@@ -166,6 +166,24 @@ class LocalizatorTest extends TestCase
         self::flushDirectories('lang', 'views');
     }
 
+    public function testQuotedTextFollowedByACommaInsideTranslationKeys(): void
+    {
+        $this->createTestView(<<<'BLADE'
+{{ __('This is a "Test", followed by some text') }}
+{{ __("This is another \"Test\", followed by more text", ['name' => 'Joe']) }}
+BLADE
+        );
+
+        $this->artisan('localize')->assertExitCode(0);
+
+        self::assertSame([
+            'This is a "Test", followed by some text',
+            'This is another "Test", followed by more text',
+        ], array_keys($this->getJsonLangContents('en')));
+
+        self::flushDirectories('lang', 'views');
+    }
+
     public function testLocalizeCommandWithMultilineMessages(): void
     {
         $this->createTestView("__(\n'stand with ukraine'\n)");
