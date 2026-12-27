@@ -101,7 +101,8 @@ class Parser
      */
     protected function searchPattern(string $function): string
     {
-        return '/('.$function.')\([\r\n\s]{0,}\h*[\'"](.+)[\'"]\h*[\r\n\s]{0,}[),]/U';
+        // Match the opening quote again only after consuming any escaped characters.
+        return '/(?:'.$function.')\(\s*([\'"])((?:\\\\.|(?!\1)[^\\\\\r\n])+)\1\s*[),]/';
     }
 
     /**

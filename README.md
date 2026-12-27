@@ -172,6 +172,8 @@ The way the strings are being extracted is simple.
 We are looking inside the directories defined in `search.dirs` config, we match the files using patterns defined in `search.patterns`, and finally we look to extract strings
  which are the first argument of the functions defined in `search.functions`.
  
+The first argument can use single or double quotes. For example, `__('This is a "Test", followed by some text')` extracts the whole sentence, including the comma.
+
 You are free to change any of these values inside the config file to suit you own needs.
 
 ## Testing
